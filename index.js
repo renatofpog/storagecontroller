@@ -1,5 +1,5 @@
 import express from "express";
-import { listProducts } from './src/controllers/product.js'
+import { listProducts, registerProduct } from './src/controllers/product.js'
 
 const app = express()
 const PORT = 3000
@@ -18,7 +18,10 @@ app.use((req, res, next) => {
 });
 
 app.use(express.json())
-app.get('/products', listProducts)
+app.use(express.urlencoded({ extended: true }));
+
+app.get("/products", listProducts)
+app.post("/products", registerProduct)
 
 app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT}`);
